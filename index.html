@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download App</title>
+  
+  <script>
+    // Replace these with your actual App Store & Play Store URLs
+    const APP_STORE_URL = "https://apps.apple.com/app/id6801894190";
+    const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.jood.sajjad";
+    const FALLBACK_URL = PLAY_STORE_URL; // Default fallback for desktop/other devices
+
+    function detectAndRedirect() {
+      const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+      // Detect iOS (iPhone, iPad, iPod, or iPad on iOS 13+)
+      const isIOS = /iPad|iPhone|iPod/.test(userAgent) || 
+                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      // Detect Android
+      const isAndroid = /android/i.test(userAgent);
+
+      if (isIOS) {
+        window.location.replace(APP_STORE_URL);
+      } else if (isAndroid) {
+        window.location.replace(PLAY_STORE_URL);
+      } else {
+        // Optional: uncomment below to auto-redirect desktop users as well
+        // window.location.replace(FALLBACK_URL);
+      }
+    }
+
+    // Execute immediately on load
+    detectAndRedirect();
+  </script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      margin: 0;
+      background-color: #0f172a;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #94a3b8; margin-bottom: 24px; }
+    .btn-container { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 280px; }
+    .btn {
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      display: block;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-apple { background-color: #ffffff; color: #000000; }
+    .btn-google { background-color: #2563eb; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <h1>Redirecting to Store...</h1>
+  <p>If you are not redirected automatically, select your platform below:</p>
+
+  <div class="btn-container">
+    <a id="apple-btn" class="btn btn-apple" href="#">Download on App Store</a>
+    <a id="google-btn" class="btn btn-google" href="#">Get it on Google Play</a>
+  </div>
+
+  <script>
+    document.getElementById("apple-btn").href = APP_STORE_URL;
+    document.getElementById("google-btn").href = PLAY_STORE_URL;
+  </script>
+</body>
+</html>
