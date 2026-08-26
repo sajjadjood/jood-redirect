@@ -1,94 +1,44 @@
+
+
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تنزيل التطبيق</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+  <title>
+    
+     لتنزيل التطبيق اذا لم يفتح مباشرة
+	1.	اضغط على النقاط الثلاث (•••) أعلى الشاشة
+	2.	اختر فتح في المتصفح
+  </title>
+  
+  <script>
+    // Replace the PLAY_STORE_URL with your actual Google Play link!
+    const APP_STORE_URL = "https://apps.apple.com/app/id6801894190";
+    const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.jood.sajjad"; 
+
+    function detectAndRedirect() {
+      const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+      const isIOS = /iPad|iPhone|iPod/.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /android/i.test(userAgent);
+
+      if (isIOS) {
+        window.location.replace(APP_STORE_URL);
+      } else if (isAndroid) {
+        window.location.replace(PLAY_STORE_URL);
+      }
     }
+
+    detectAndRedirect();
+  </script>
+
+  <style>
     body {
-      background-color: #0f172a;
-      color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      padding: 32px 24px;
-      max-width: 380px;
-      width: 100%;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-    }
-    h1 {
-      font-size: 1.4rem;
-      margin-bottom: 12px;
-    }
-    p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-    .download-btn {
-      display: block;
-      width: 100%;
-      background: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.1rem;
-      padding: 16px 0;
-      border-radius: 12px;
-      transition: background 0.2s;
-    }
-    .download-btn:active {
-      background: #1d4ed8;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="card">
-    <h1>جاري تجهيز الرابط... 🚀</h1>
-    <p>اضغط على الزر أدناه لفتح المتجر وتنزيل التطبيق مباشرة.</p>
-    
-    <a id="mainBtn" href="#" class="download-btn">تحميل التطبيق</a>
-  </div>
-
-  <script>
-    // --- REPLACE WITH YOUR EXACT DETAILS ---
-    const PLAY_STORE_PACKAGE = "ai.jood.sajjad"; // e.g. com.example.app
-    const APP_STORE_ID = "6801894190";             // e.g. 6740000000
-
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const btn = document.getElementById("mainBtn");
-
-    if (isAndroid) {
-      // Force Android to break out of TikTok webview via Chrome
-      btn.href = `intent://play.google.com/store/apps/details?id=${PLAY_STORE_PACKAGE}#Intent;scheme=https;package=com.android.chrome;end;`;
-      btn.textContent = "تحميل من Google Play";
-    } else if (isIOS) {
-      // Direct App Store protocol for iOS
-      btn.href = `https://apps.apple.com/app/id${APP_STORE_ID}`;
-      btn.textContent = "تحميل من App Store";
-    } else {
-      // Desktop / Other fallback
-      btn.href = `https://play.google.com/store/apps/details?id=${PLAY_STORE_PACKAGE}`;
-      btn.textContent = "فتح المتجر";
-    }
-  </script>
-</body>
-</html>
+      min-height: 90vh;
+      margin: 0;
